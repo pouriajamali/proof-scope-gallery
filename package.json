@@ -1,10 +1,16 @@
 {
   "name": "proof-scope-gallery",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "An offline gallery separating real signature checks, service receipt binding, and unsupported claims.",
   "type": "module",
   "license": "MIT",
+  "author": { "name": "Pouria Jamali", "url": "https://github.com/pouriajamali" },
+  "homepage": "https://github.com/pouriajamali/proof-scope-gallery",
+  "repository": { "type": "git", "url": "git+https://github.com/pouriajamali/proof-scope-gallery.git" },
+  "bin": { "proof-scope-gallery": "src/cli.mjs" },
+  "exports": { ".": "./src/profile.mjs", "./replay": "./src/replay.mjs", "./consumer": "./src/consumer-proof.mjs", "./adapters": "./src/adapters.mjs" },
+  "files": ["src/", "test/", "fixtures/", "docs/", "examples/", "contracts/cmp06/", "tools/receipt-bridge.mjs", "tools/check_contract.mjs", "NOTICE.md", "LICENSE", "README.md"],
   "engines": { "node": ">=22.14.0" },
   "scripts": {
     "test": "node --test",

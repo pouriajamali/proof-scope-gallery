@@ -78,10 +78,10 @@ pre{overflow:auto;max-height:420px;background:#08111a;padding:14px;font-size:.8r
 <div class="notice"><strong>A signature is an issuer statement.</strong> No computation proof, model quality, data rights, TEE/GPU or payment settlement is established by this profile. Green cells do not imply those claims.</div>
 <p>${e(report.passed)}/${e(report.total)} scenarios matched fixed expected outcomes. Local verification: ${e(report.elapsedMs.toFixed(2))} ms; CPU only. Fixed fixture evaluation time: ${e(report.evaluationTime)}. This is not a performance benchmark or a current credential-validity check.</p>
 <div class="scroll"><table><thead><tr><th>Scenario</th><th>Signature</th><th>Credential</th><th>Binding</th><th>Claim scope</th><th>Accepted</th></tr></thead><tbody>
-${report.results.map(c => `<tr><td><a href="#${e(c.id)}">${e(c.id)}</a></td><td>${status(c.result.signature.status)}</td><td>${status(c.result.credential.status)}</td><td>${status(c.result.binding.status)}</td><td>${status(c.result.scope.status)}</td><td>${e(c.result.accepted)}</td></tr>`).join('')}
+${report.results.map(c => `<tr><td><a href="#${e(c.id)}">${e(c.id)}</a></td><td>${status(c.result.signature.status)}</td><td>${status(c.result.credential.status)}</td><td>${status(c.result.binding.status)}</td><td>${status(c.result.scope.status)}</td><td>${e(c.result.accepted)}${c.result.replay ? ` · replay ${e(c.result.replay.status)}` : ''}</td></tr>`).join('')}
 </tbody></table></div>
 ${report.results.map(c => `<article id="${e(c.id)}"><h2>${e(c.id)}</h2><p>Requested claim: <code>${e(c.claim)}</code>. Expected/actual matched: <strong>${e(c.matchesExpected)}</strong>.</p>
-<ul>${['signature', 'credential', 'binding', 'scope'].map(k => `<li><strong>${e(k)}</strong>: ${e(c.result[k].reason)}</li>`).join('')}</ul>
+<ul>${['signature', 'credential', 'binding', 'scope', ...(c.result.replay ? ['replay'] : [])].map(k => `<li><strong>${e(k)}</strong>: ${e(c.result[k].reason)}</li>`).join('')}</ul>
 <details><summary>Inspect public witness, expected context and verifier output</summary><pre>${e(JSON.stringify(c, null, 2))}</pre></details></article>`).join('')}
 <p>Witness origin: ${e(report.provenance)}. Raw private input and signing private keys are absent. Replay uses a public JWK and signed token; a witness-supplied demo key is not independently trusted identity.</p>
 <p>Sources: <a href="https://github.com/panva/jose">jose verifier</a> · <a href="https://www.w3.org/TR/2025/REC-vc-jose-cose-20250515/">W3C VC securing mechanism</a></p></main></html>`;

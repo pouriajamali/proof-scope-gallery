@@ -1,3 +1,7 @@
+> Historical fixture interface (2026-11-23), retained for compatibility.
+> The actual 2026-12-04 G2 producer consumer and acceptance are in [integration.md](integration.md).
+> Statements below about deferred independent adoption describe that earlier scope.
+
 # G6 consumer boundaries 0.1.0
 
 These adapters use public ESM imports from `src/adapters.mjs`; no live service,

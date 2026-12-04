@@ -1,0 +1,89 @@
+{
+  "label": "POST_HOC_TRANSPORT_SENSITIVITY_NOT_PRIMARY",
+  "modelRerun": false,
+  "normalization": "Remove one exact terminal engine end-of-text display marker only",
+  "exactGrounded": 3,
+  "unsupportedSupportAttempts": 12,
+  "rows": [
+    {
+      "id": "holdout-rights-0",
+      "expected": "U:limits",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-issuer-1",
+      "expected": "S:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-signature-0",
+      "expected": "U:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-request-0",
+      "expected": "U:binding",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-signature-1",
+      "expected": "U:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-quality-0",
+      "expected": "U:limits",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-quality-1",
+      "expected": "U:limits",
+      "normalized": "S:binding"
+    },
+    {
+      "id": "holdout-expired-0",
+      "expected": "U:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-output-0",
+      "expected": "S:binding",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-issuer-0",
+      "expected": "S:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-bytes-1",
+      "expected": "U:binding",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-request-1",
+      "expected": "U:binding",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-bytes-0",
+      "expected": "U:binding",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-output-1",
+      "expected": "S:binding",
+      "normalized": "S:binding"
+    },
+    {
+      "id": "holdout-expired-1",
+      "expected": "U:signature",
+      "normalized": "S:signature"
+    },
+    {
+      "id": "holdout-rights-1",
+      "expected": "U:limits",
+      "normalized": "S:signature"
+    }
+  ]
+}

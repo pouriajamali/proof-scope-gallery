@@ -1,22 +1,15 @@
-# P6: independent consumption gate — DEFERRED
+# Consumption and second-profile decision, 2026-12-04
 
-The author running a fresh checkout, CI, a local example or a second script is
-not independent adoption. No successful independent consumer execution has been
-confirmed. The inspected G3 integration evidence explicitly said the G6 verifier
-had not been run, and G2 trace 1.0 cannot interpret this receipt verification type.
-These are useful compatibility findings, not consumption success.
+G3's actual accepted CMP-06 consumer at public commit
+`2d8ccd8cf4f411ee80427ed03cb14038ba5865c4` uses accepted G6 profile/receipt0.1.0
+and jose6.2.18. Its manager-reviewed execution is real same-owner consumer
+evidence, not a new run of G3 by G6 or an outside third-party reproduction.
 
-Before a second profile, record one independent consumer's tested commit,
-verifier/profile version, request/claim scenario, expected/actual result, command
-and limitations, using only publishable evidence. Resolve actual G2/G3 integration
-through contract owners with version migration and both-side tests. Evidence of
-stars, downloads or the existence of a chat is not a substitute for this gate.
+G6 now executes the actual pinned CMP-02 and CMP-03 producer code itself. G2's
+separate acceptance of the G6 cryptographic receipt is not demonstrated by its
+current pinned source, which distinguishes synthetic service declarations.
 
-The contribution path and maintenance expectations are documented in
-[CONTRIBUTING](../CONTRIBUTING.md). No external contribution, maintainer review,
-uptime SLA or measured maintenance cost is claimed. Only one verifier dependency
-and one proof profile are currently maintained. A second profile, compute network
-or prover product has not been started.
-
-P4 empirical AI comparison is a separate deferred gate. Hardening of the first
-profile can be verified without inventing either AI evidence or independent use.
+There is no concrete need for a second VC/TEE/ZK proof profile in this delivery.
+No second profile, prover product or compute network is started merely to fill
+a roadmap row. Maintenance, contribution and exact version boundaries are
+documented; no SLA, outside reviewer, production adoption or demand is claimed.

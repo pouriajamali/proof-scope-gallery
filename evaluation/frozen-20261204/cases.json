@@ -1,0 +1,266 @@
+[
+  {
+    "id": "holdout-rights-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "data-rights",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-issuer-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "issuer-statement",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-signature-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "FAIL",
+      "credential": "NOT_RUN",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-request-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-rights-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "data-rights",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-signature-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "FAIL",
+      "credential": "NOT_RUN",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-request-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-output-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-quality-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "quality",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-quality-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "correct-execution",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-expired-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "FAIL",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-output-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-issuer-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "issuer-statement",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-bytes-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-request-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-bytes-0",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-expired-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "FAIL",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-bytes-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "FAIL",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-quality-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "quality",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-signature-0",
+    "split": "development",
+    "facts": {
+      "signature": "FAIL",
+      "credential": "NOT_RUN",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-output-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "output-binding",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "development-issuer-0",
+    "split": "development",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "issuer-statement",
+      "note": "synthetic task 0; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-expired-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "FAIL",
+      "binding": "NOT_RUN",
+      "claim": "output-binding",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  },
+  {
+    "id": "holdout-rights-1",
+    "split": "holdout",
+    "facts": {
+      "signature": "PASS",
+      "credential": "PASS",
+      "binding": "PASS",
+      "claim": "payment-settlement",
+      "note": "synthetic task 1; issuer assertions only"
+    }
+  }
+]

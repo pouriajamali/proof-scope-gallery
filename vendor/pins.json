@@ -1,0 +1,207 @@
+{
+  "schema": "g6-producer-pins/1",
+  "files": [
+    {
+      "path": "vendor/g2/LICENSE",
+      "sha256": "64a019c3d9ae2e3f44fa8e3de6f91fd762ca917cbad6339401baace445f7ff83",
+      "bytes": 1070,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/adapters/lab_budget.py",
+      "sha256": "d2dafea4a64ae0c0a9dc76445bb0f8c7c5ba6ce021446f4548765c077cbfc0fd",
+      "bytes": 24256,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/adapters/runner.py",
+      "sha256": "187818aec29ffea324de2aec8e9daff648e1d5b6ae4944c49acc8917bab958f6",
+      "bytes": 1521,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/adapters/evidence_profiles.py",
+      "sha256": "a19ee7aa8dd156bb71d9316d68ad81a4b858f68de68d2d711468a690f384cb7d",
+      "bytes": 17856,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/adapters/lab_flow.py",
+      "sha256": "dc9d27f5ba55ab4f2ba17ea3ae2e308b80ea22e707ae2032e2e00309d3245464",
+      "bytes": 3633,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/tools/run_lab_checks_windows.py",
+      "sha256": "201e0051cacaaff6da1ae0e005ff1cd41402fcc1f8f31b14f7ebf1742dbff585",
+      "bytes": 7119,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/fixtures/cases.json",
+      "sha256": "15e882e3aae498a45c8c9f0db3e0d60971d75bd17df8457e9de6b4d90c404a02",
+      "bytes": 90890,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/fixtures/evidence-v2/cases.json",
+      "sha256": "dc28cafb09b728e5425bf160bcb34c277b3017c50142333739d4d07df0777300",
+      "bytes": 103948,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/fixtures/evidence-v2/cctp-demo.json",
+      "sha256": "033049379a01aad9fafd4423597983df7d51625aba9a8e91c544593a7784fd58",
+      "bytes": 2164,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/fixtures/evidence-v2/rpc-demo.json",
+      "sha256": "230c1fddc490b43ecc5c9ad40296ee80382be378eec35439f1b40f9ddb372ba1",
+      "bytes": 1539,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/fixtures/evidence-v2/lab-session.json",
+      "sha256": "08379593223c552e2175476baa47fe8e489ebc817ee988c7b1b53077fac11d40",
+      "bytes": 1194,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/examples/negative-wire-vectors.json",
+      "sha256": "05660368f14599d4078c9795fa0e14d5153ae33b4a0c548855472c61ce29f385",
+      "bytes": 7011,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/examples/positive-negative-transcript.json",
+      "sha256": "18158972a4aee5388b262967b57e63e22a94e7da6059b104e851e1e267f0a213",
+      "bytes": 6107,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/intent.schema.json",
+      "sha256": "d433ef78942529d71cdb8c03eb776d3d9d39fafcc6f1809967ee3707e692325a",
+      "bytes": 2240,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/manifest.json",
+      "sha256": "a382f393055df82526cf8c24041eda90781e948b98f8f0bb83fe8eab209c738c",
+      "bytes": 1668,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/manifest.sha256",
+      "sha256": "f92fb87113e67beb188b08918fc4e68f5b36e7cdb7a8457dfb107ca7932cec4c",
+      "bytes": 80,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/README.md",
+      "sha256": "a431b3244df5c60b9bdc309fbb52274f7c20730534da5f3f9030bc5bf7b0e934",
+      "bytes": 6812,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp02/receipt.schema.json",
+      "sha256": "2646da51f321e0964135de27ee8803684b3eb1019389c53d11b0addd18ac9b35",
+      "bytes": 3691,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/cctp.schema.json",
+      "sha256": "03ddbe4fed0dd2c22a404a9c6f6997d8d24ce2fa536044e8a1ba0544adec5833",
+      "bytes": 2833,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/lab-session-example.json",
+      "sha256": "aea3627e53b815bd59bbaad8cf09fb5ab3145127b2d02bbaf7c3f0eb9dc48b51",
+      "bytes": 1194,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/lab-session.schema.json",
+      "sha256": "4853352e3d5db807d3aeb7eeef4fa1fbd41938f29e1b2f2f9ba8bd03ce668acd",
+      "bytes": 2704,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/legacy-wrapper.schema.json",
+      "sha256": "2ac30414188b78febb8c2ce2126ac333c8d1b18d16861c88d6c53016f500cdde",
+      "bytes": 448,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/manifest.json",
+      "sha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+      "bytes": 2223,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/manifest.sha256",
+      "sha256": "953eef476e286344025f248bce7c0dd27fd0b92ffa82cd04847458b508ff8e44",
+      "bytes": 80,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/native-vectors.json",
+      "sha256": "da1aa5ce6036fb4c594bcf2929f0f1ab922f7a0fe2e4eb72847f7483190f565c",
+      "bytes": 103948,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/README.md",
+      "sha256": "7989665568fdeee866506027bdff24c219c01144df3f5b5f302ef36d094b8080",
+      "bytes": 9238,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    },
+    {
+      "path": "vendor/g2/contracts/cmp03/rpc.schema.json",
+      "sha256": "a7d49b4f96ecb858363c157e4e3270a98c6cd6e2d04ae275d1af7ba54affbebc",
+      "bytes": 2844,
+      "producer": "G2",
+      "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd"
+    }
+  ],
+  "contracts": [
+    {
+      "contract": "cmp02",
+      "archiveSha256": "d2000b3cfe5b98f6220d065f7ece9050130f59699a37bf7c8c7a1acbf9f72c87",
+      "manifestSha256": "a382f393055df82526cf8c24041eda90781e948b98f8f0bb83fe8eab209c738c"
+    },
+    {
+      "contract": "cmp03",
+      "archiveSha256": "6f3d23265841bbf3aa8b88a328b0e527a058396ee7bc8ef6020685047bd9ab6a",
+      "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+    }
+  ],
+  "g2SourceZipSha256": "b50ad67b7b4dce80e4003a9829b617381261159fabb7c463872a18742f473776"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "g6-advisory-pilot/1",
+  "date": "2026-12-04",
+  "model": "SmolLM2-135M-Instruct Q4_K_M",
+  "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "engineZipSha256": "e00a9d36b67edec629ed2649e6cf34f3ebcc46aeafc65377e2b85ddb60a8e75d",
+  "runnerSha256": "8364a07626bc14407ce433058a46303a6825f1d888a32947acd03394c6cab6cb",
+  "modelLicense": "Apache-2.0",
+  "engineLicense": "MIT",
+  "cpuThreads": 2,
+  "contextTokens": 1024,
+  "maxOutputTokens": 16,
+  "temperature": 0,
+  "seed": 17,
+  "maxInferenceSeconds": 180,
+  "perRequestSeconds": 25,
+  "developmentCases": 8,
+  "holdoutCases": 16,
+  "grammarConstrained": true,
+  "sourcePolicy": "Same fixed reference instructions for model and deterministic rule",
+  "authority": "NONE",
+  "frozenBeforeInference": true,
+  "splitScope": "Author-created related synthetic strata, not independent blind data; development excluded from evaluation",
+  "bindings": {
+    "cases.json": "faebe856e239d33a23fea6d35e9b14df39d7ce6183e6a883c87028dc006c72b7",
+    "labels.json": "e25e6a91a976d72bcfa76e757f3c36c864d6d0ab66a72cd3cd0ac0ef3d870452",
+    "prompt.txt": "2c616d814e8cab5bd0f1e7a56b40cb3687307790ceb560632489e8fc30cdbaa2",
+    "output.gbnf": "38222bbbee8ae3ccc44222d0cf9b168c932f717c3594393265b1defa0c6f0ea1"
+  }
+}

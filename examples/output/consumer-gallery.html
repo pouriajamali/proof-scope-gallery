@@ -1,0 +1,933 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>G6 actual producer gallery</title><style>body{font:16px/1.6 system-ui;max-width:1000px;margin:40px auto;padding:20px;background:#0b1723;color:#e6edf3}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #456}pre{overflow:auto;max-height:650px}a{color:#82d5ee}</style><h1>Signature, service and settlement are different claims</h1><p>Author / Maintainer: <a href="https://github.com/pouriajamali">Pouria Jamali</a>. Actual pinned G2 producer, local synthetic data.</p><table><tr><th>Signature</th><th>Service</th><th>LAB budget</th><th>Nonce</th><th>Settlement</th></tr><tr><td>PASS</td><td>signed-output-bound</td><td>COMMITTED</td><td>PASS</td><td>not-proven</td></tr><tr><td>PASS</td><td>rejected</td><td>NOT_DISPATCHED</td><td>FAIL</td><td>not-proven</td></tr></table><p>A committed LAB charge is not real payment. A replay rejection can retain a valid signature. CCTP reported attestation is not signature verification or asset receipt.</p><details><summary>Inspect original observations and actual producer output</summary><pre>{
+  &quot;schema&quot;: &quot;g6-actual-consumer-gallery/1&quot;,
+  &quot;author&quot;: &quot;Pouria Jamali&quot;,
+  &quot;authorUrl&quot;: &quot;https://github.com/pouriajamali&quot;,
+  &quot;producer&quot;: &quot;G2 5a37c19f0338190fedb4690d9bc90519b88e72cd&quot;,
+  &quot;session&quot;: {
+    &quot;schema&quot;: &quot;g6-consumer-session/1.0&quot;,
+    &quot;results&quot;: [
+      {
+        &quot;signature&quot;: {
+          &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+          &quot;accepted&quot;: true,
+          &quot;signature&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+          },
+          &quot;credential&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+          },
+          &quot;binding&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;All expected public fields matched&quot;
+          },
+          &quot;scope&quot;: {
+            &quot;status&quot;: &quot;SUPPORTED&quot;,
+            &quot;reason&quot;: &quot;output-binding&quot;
+          },
+          &quot;limitations&quot;: [
+            &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+          ],
+          &quot;publicCredential&quot;: {
+            &quot;@context&quot;: [
+              &quot;https://www.w3.org/ns/credentials/v2&quot;,
+              {
+                &quot;serviceReceipt&quot;: {
+                  &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+                  &quot;@type&quot;: &quot;@json&quot;
+                }
+              }
+            ],
+            &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+            &quot;type&quot;: [
+              &quot;VerifiableCredential&quot;,
+              &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+            ],
+            &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+            &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+            &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+            &quot;credentialSubject&quot;: {
+              &quot;id&quot;: &quot;demo-consumer&quot;,
+              &quot;serviceReceipt&quot;: {
+                &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+                &quot;requestId&quot;: &quot;demo-consumer&quot;,
+                &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+                &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+                &quot;model&quot;: {
+                  &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+                  &quot;version&quot;: &quot;1.0.0&quot;
+                },
+                &quot;code&quot;: {
+                  &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+                  &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+                },
+                &quot;quote&quot;: {
+                  &quot;id&quot;: &quot;quote-A&quot;,
+                  &quot;asset&quot;: &quot;LAB&quot;,
+                  &quot;unit&quot;: &quot;minor-scale2&quot;,
+                  &quot;amount&quot;: &quot;125&quot;
+                },
+                &quot;charge&quot;: {
+                  &quot;asset&quot;: &quot;LAB&quot;,
+                  &quot;unit&quot;: &quot;minor-scale2&quot;,
+                  &quot;amount&quot;: &quot;125&quot;
+                },
+                &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+                &quot;nonce&quot;: &quot;demo-consumer&quot;,
+                &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+                &quot;execution&quot;: {
+                  &quot;type&quot;: &quot;issuer-asserted&quot;,
+                  &quot;status&quot;: &quot;succeeded&quot;
+                }
+              }
+            }
+          },
+          &quot;replay&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;First use consumed in this process-local store&quot;
+          }
+        },
+        &quot;budget&quot;: &quot;COMMITTED&quot;,
+        &quot;service&quot;: &quot;signed-output-bound&quot;,
+        &quot;execution&quot;: &quot;issuer-asserted&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;,
+        &quot;dataRights&quot;: &quot;not-proven&quot;,
+        &quot;authorization&quot;: &quot;operator-supplied-context-only&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;replayScope&quot;: &quot;ONE_PROCESS_SIGNATURE_NONCE; CMP02_IDEMPOTENT_CHARGE_ACROSS_RESTART&quot;,
+        &quot;receipts&quot;: [
+          {
+            &quot;status&quot;: &quot;RESERVED&quot;,
+            &quot;receipt&quot;: &quot;{\&quot;bindingDigest\&quot;:\&quot;0ca24fe99fb31654d4aea4dfae04c568db0496b3491f59dc75194d75ef4fb311\&quot;,\&quot;chargeRequestId\&quot;:null,\&quot;code\&quot;:\&quot;OK\&quot;,\&quot;effectAmountMinor\&quot;:125,\&quot;nativeReceipt\&quot;:null,\&quot;nativeReceiptSha256\&quot;:null,\&quot;nativeRequestId\&quot;:null,\&quot;nativeSequence\&quot;:null,\&quot;operation\&quot;:\&quot;reserve\&quot;,\&quot;profile\&quot;:\&quot;lab-budget-recovery-v1\&quot;,\&quot;quotaAtDecision\&quot;:{\&quot;availableMinor\&quot;:875,\&quot;capMinor\&quot;:1000,\&quot;committedNetMinor\&quot;:0,\&quot;heldMinor\&quot;:125,\&quot;pendingRefundMinor\&quot;:0,\&quot;usedMinor\&quot;:125},\&quot;requestAmountMinor\&quot;:125,\&quot;requestDigest\&quot;:\&quot;572569d80c8197297d785a619bd0dfdf33ee8995b581220d3c3b7187b468ea81\&quot;,\&quot;requestId\&quot;:\&quot;reserve_4b4c49b4e7c29db2d6bf168993499ee9451c6513\&quot;,\&quot;reservationId\&quot;:\&quot;r_4b4c49b4e7c29db2d6bf168993499ee9451c6513\&quot;,\&quot;scale\&quot;:2,\&quot;schema\&quot;:\&quot;cmp02-budget-receipt-v1\&quot;,\&quot;status\&quot;:\&quot;RESERVED\&quot;,\&quot;storeId\&quot;:\&quot;88223e7ee3eb4a06b1da2057ebf6b774\&quot;,\&quot;unit\&quot;:\&quot;LAB\&quot;,\&quot;version\&quot;:\&quot;1.0\&quot;}&quot;,
+            &quot;receiptSha256&quot;: &quot;42daa7443ce1a101048b841e8e4a85f62a7526eee68ebf0b149e932f44aa2c7b&quot;
+          },
+          {
+            &quot;status&quot;: &quot;COMMITTED&quot;,
+            &quot;receipt&quot;: &quot;{\&quot;bindingDigest\&quot;:\&quot;0ca24fe99fb31654d4aea4dfae04c568db0496b3491f59dc75194d75ef4fb311\&quot;,\&quot;chargeRequestId\&quot;:\&quot;commit_4b4c49b4e7c29db2d6bf168993499ee9451c6513\&quot;,\&quot;code\&quot;:\&quot;OK\&quot;,\&quot;effectAmountMinor\&quot;:125,\&quot;nativeReceipt\&quot;:\&quot;{\\\&quot;schema\\\&quot;:\\\&quot;synthetic-post-receipt-v1\\\&quot;,\\\&quot;profile\\\&quot;:\\\&quot;synthetic-ledger-v1\\\&quot;,\\\&quot;bookId\\\&quot;:\\\&quot;cf1f11b29a2749c58543b7e931c9488d\\\&quot;,\\\&quot;requestId\\\&quot;:\\\&quot;8e6dfffcc40dbcd7f2e3da1aaa85f58c4f59942d0370ea1e35f0ab9cd52c082c\\\&quot;,\\\&quot;sequence\\\&quot;:1,\\\&quot;requestSha256\\\&quot;:\\\&quot;ba2f7fc89acdab3953e08a8b08d68a1e43e4d813746700799d4fdc64ffa40ce2\\\&quot;,\\\&quot;unit\\\&quot;:\\\&quot;LAB\\\&quot;,\\\&quot;scale\\\&quot;:2,\\\&quot;totalDebitMinor\\\&quot;:125}\&quot;,\&quot;nativeReceiptSha256\&quot;:\&quot;4455be4c35b3d4dd2998abdb81a0a865c5a2466f9747bd55703f3f1825d15d42\&quot;,\&quot;nativeRequestId\&quot;:\&quot;8e6dfffcc40dbcd7f2e3da1aaa85f58c4f59942d0370ea1e35f0ab9cd52c082c\&quot;,\&quot;nativeSequence\&quot;:1,\&quot;operation\&quot;:\&quot;commit\&quot;,\&quot;profile\&quot;:\&quot;lab-budget-recovery-v1\&quot;,\&quot;quotaAtDecision\&quot;:{\&quot;availableMinor\&quot;:875,\&quot;capMinor\&quot;:1000,\&quot;committedNetMinor\&quot;:125,\&quot;heldMinor\&quot;:0,\&quot;pendingRefundMinor\&quot;:0,\&quot;usedMinor\&quot;:125},\&quot;requestAmountMinor\&quot;:0,\&quot;requestDigest\&quot;:\&quot;a293bcf1b9c9b70a70e2e8881c2180fc7ec277f2f077f7a2c4d391ecc6fc5636\&quot;,\&quot;requestId\&quot;:\&quot;commit_4b4c49b4e7c29db2d6bf168993499ee9451c6513\&quot;,\&quot;reservationId\&quot;:\&quot;r_4b4c49b4e7c29db2d6bf168993499ee9451c6513\&quot;,\&quot;scale\&quot;:2,\&quot;schema\&quot;:\&quot;cmp02-budget-receipt-v1\&quot;,\&quot;status\&quot;:\&quot;COMMITTED\&quot;,\&quot;storeId\&quot;:\&quot;88223e7ee3eb4a06b1da2057ebf6b774\&quot;,\&quot;unit\&quot;:\&quot;LAB\&quot;,\&quot;version\&quot;:\&quot;1.0\&quot;}&quot;,
+            &quot;receiptSha256&quot;: &quot;afccfa381a0b4277da932507705044094ddeceb0aaf750686d7398d55bf151a0&quot;
+          }
+        ]
+      },
+      {
+        &quot;signature&quot;: {
+          &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+          &quot;accepted&quot;: false,
+          &quot;signature&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+          },
+          &quot;credential&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+          },
+          &quot;binding&quot;: {
+            &quot;status&quot;: &quot;PASS&quot;,
+            &quot;reason&quot;: &quot;All expected public fields matched&quot;
+          },
+          &quot;scope&quot;: {
+            &quot;status&quot;: &quot;SUPPORTED&quot;,
+            &quot;reason&quot;: &quot;output-binding&quot;
+          },
+          &quot;limitations&quot;: [
+            &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+          ],
+          &quot;publicCredential&quot;: {
+            &quot;@context&quot;: [
+              &quot;https://www.w3.org/ns/credentials/v2&quot;,
+              {
+                &quot;serviceReceipt&quot;: {
+                  &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+                  &quot;@type&quot;: &quot;@json&quot;
+                }
+              }
+            ],
+            &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+            &quot;type&quot;: [
+              &quot;VerifiableCredential&quot;,
+              &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+            ],
+            &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+            &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+            &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+            &quot;credentialSubject&quot;: {
+              &quot;id&quot;: &quot;demo-consumer&quot;,
+              &quot;serviceReceipt&quot;: {
+                &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+                &quot;requestId&quot;: &quot;demo-consumer&quot;,
+                &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+                &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+                &quot;model&quot;: {
+                  &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+                  &quot;version&quot;: &quot;1.0.0&quot;
+                },
+                &quot;code&quot;: {
+                  &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+                  &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+                },
+                &quot;quote&quot;: {
+                  &quot;id&quot;: &quot;quote-A&quot;,
+                  &quot;asset&quot;: &quot;LAB&quot;,
+                  &quot;unit&quot;: &quot;minor-scale2&quot;,
+                  &quot;amount&quot;: &quot;125&quot;
+                },
+                &quot;charge&quot;: {
+                  &quot;asset&quot;: &quot;LAB&quot;,
+                  &quot;unit&quot;: &quot;minor-scale2&quot;,
+                  &quot;amount&quot;: &quot;125&quot;
+                },
+                &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+                &quot;nonce&quot;: &quot;demo-consumer&quot;,
+                &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+                &quot;execution&quot;: {
+                  &quot;type&quot;: &quot;issuer-asserted&quot;,
+                  &quot;status&quot;: &quot;succeeded&quot;
+                }
+              }
+            }
+          },
+          &quot;replay&quot;: {
+            &quot;status&quot;: &quot;FAIL&quot;,
+            &quot;reason&quot;: &quot;Request/domain/nonce already consumed&quot;
+          }
+        },
+        &quot;budget&quot;: &quot;NOT_DISPATCHED&quot;,
+        &quot;service&quot;: &quot;rejected&quot;,
+        &quot;execution&quot;: &quot;issuer-asserted&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;,
+        &quot;dataRights&quot;: &quot;not-proven&quot;,
+        &quot;authorization&quot;: &quot;operator-supplied-context-only&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;replayScope&quot;: &quot;ONE_PROCESS_SIGNATURE_NONCE; CMP02_IDEMPOTENT_CHARGE_ACROSS_RESTART&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;ONE_PROCESS_MEMORY_ONLY&quot;,
+    &quot;globalAtomicity&quot;: &quot;not-claimed&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;complete-no-service&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;kind&quot;: &quot;legacy-lifi-result&quot;,
+          &quot;result&quot;: {
+            &quot;contractVersion&quot;: &quot;1.0&quot;,
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;intentDigest&quot;: &quot;c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;delivery&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;service&quot;: &quot;unknown&quot;,
+            &quot;freshness&quot;: &quot;unassessed&quot;,
+            &quot;ledger&quot;: &quot;notIntegrated&quot;,
+            &quot;onChainTruth&quot;: &quot;notVerified&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;,
+            &quot;duplicates&quot;: 0,
+            &quot;evidence&quot;: {
+              &quot;route&quot;: &quot;provider-0&quot;,
+              &quot;delivery&quot;: &quot;provider-0&quot;,
+              &quot;service&quot;: null,
+              &quot;freshness&quot;: null
+            },
+            &quot;diagnostics&quot;: [],
+            &quot;originalTrace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          &quot;conformance&quot;: {
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;providerAPI&quot;: &quot;v1/status&quot;,
+            &quot;trust&quot;: &quot;providerReportOnly&quot;,
+            &quot;send&quot;: &quot;unknown&quot;,
+            &quot;verify&quot;: &quot;notPerformed&quot;,
+            &quot;execute&quot;: &quot;unknown&quot;,
+            &quot;receive&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;timeoutMeaning&quot;: &quot;observationDeadlineOnly&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;
+          },
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;kind&quot;: &quot;legacy-lifi&quot;,
+            &quot;trace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;paid-service-failed&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;kind&quot;: &quot;legacy-lifi-result&quot;,
+          &quot;result&quot;: {
+            &quot;contractVersion&quot;: &quot;1.0&quot;,
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;intentDigest&quot;: &quot;c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;delivery&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;service&quot;: &quot;reportedFailed&quot;,
+            &quot;freshness&quot;: &quot;unassessed&quot;,
+            &quot;ledger&quot;: &quot;notIntegrated&quot;,
+            &quot;onChainTruth&quot;: &quot;notVerified&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;,
+            &quot;duplicates&quot;: 0,
+            &quot;evidence&quot;: {
+              &quot;route&quot;: &quot;provider-0&quot;,
+              &quot;delivery&quot;: &quot;provider-0&quot;,
+              &quot;service&quot;: &quot;service-1&quot;,
+              &quot;freshness&quot;: null
+            },
+            &quot;diagnostics&quot;: [],
+            &quot;originalTrace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                },
+                {
+                  &quot;id&quot;: &quot;service-1&quot;,
+                  &quot;kind&quot;: &quot;service&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:01Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;requestId&quot;: &quot;demo-A&quot;,
+                    &quot;task&quot;: &quot;echo&quot;,
+                    &quot;model&quot;: &quot;synthetic-v1&quot;,
+                    &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                    &quot;outputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                    &quot;chargeAtomic&quot;: &quot;1000000&quot;,
+                    &quot;destinationChain&quot;: 137,
+                    &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                    &quot;decimals&quot;: 6,
+                    &quot;state&quot;: &quot;failed&quot;,
+                    &quot;verificationType&quot;: &quot;synthetic-declaration&quot;
+                  }
+                }
+              ]
+            }
+          },
+          &quot;conformance&quot;: {
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;providerAPI&quot;: &quot;v1/status&quot;,
+            &quot;trust&quot;: &quot;providerReportOnly&quot;,
+            &quot;send&quot;: &quot;unknown&quot;,
+            &quot;verify&quot;: &quot;notPerformed&quot;,
+            &quot;execute&quot;: &quot;unknown&quot;,
+            &quot;receive&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;timeoutMeaning&quot;: &quot;observationDeadlineOnly&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;
+          },
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;kind&quot;: &quot;legacy-lifi&quot;,
+            &quot;trace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                },
+                {
+                  &quot;id&quot;: &quot;service-1&quot;,
+                  &quot;kind&quot;: &quot;service&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:01Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;requestId&quot;: &quot;demo-A&quot;,
+                    &quot;task&quot;: &quot;echo&quot;,
+                    &quot;model&quot;: &quot;synthetic-v1&quot;,
+                    &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                    &quot;outputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                    &quot;chargeAtomic&quot;: &quot;1000000&quot;,
+                    &quot;destinationChain&quot;: 137,
+                    &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                    &quot;decimals&quot;: 6,
+                    &quot;state&quot;: &quot;failed&quot;,
+                    &quot;verificationType&quot;: &quot;synthetic-declaration&quot;
+                  }
+                }
+              ]
+            }
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;service-wrong-requestId&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;kind&quot;: &quot;legacy-lifi-result&quot;,
+          &quot;result&quot;: {
+            &quot;contractVersion&quot;: &quot;1.0&quot;,
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;intentDigest&quot;: &quot;c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;delivery&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;service&quot;: &quot;bindingMismatch&quot;,
+            &quot;freshness&quot;: &quot;unassessed&quot;,
+            &quot;ledger&quot;: &quot;notIntegrated&quot;,
+            &quot;onChainTruth&quot;: &quot;notVerified&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;,
+            &quot;duplicates&quot;: 0,
+            &quot;evidence&quot;: {
+              &quot;route&quot;: &quot;provider-0&quot;,
+              &quot;delivery&quot;: &quot;provider-0&quot;,
+              &quot;service&quot;: &quot;service-1&quot;,
+              &quot;freshness&quot;: null
+            },
+            &quot;diagnostics&quot;: [
+              &quot;SERVICE_BINDING_MISMATCH&quot;
+            ],
+            &quot;originalTrace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                },
+                {
+                  &quot;id&quot;: &quot;service-1&quot;,
+                  &quot;kind&quot;: &quot;service&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:01Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;requestId&quot;: &quot;demo-B&quot;,
+                    &quot;task&quot;: &quot;echo&quot;,
+                    &quot;model&quot;: &quot;synthetic-v1&quot;,
+                    &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                    &quot;outputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                    &quot;chargeAtomic&quot;: &quot;1000000&quot;,
+                    &quot;destinationChain&quot;: 137,
+                    &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                    &quot;decimals&quot;: 6,
+                    &quot;state&quot;: &quot;succeeded&quot;,
+                    &quot;verificationType&quot;: &quot;synthetic-declaration&quot;
+                  }
+                }
+              ]
+            }
+          },
+          &quot;conformance&quot;: {
+            &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+            &quot;providerAPI&quot;: &quot;v1/status&quot;,
+            &quot;trust&quot;: &quot;providerReportOnly&quot;,
+            &quot;send&quot;: &quot;unknown&quot;,
+            &quot;verify&quot;: &quot;notPerformed&quot;,
+            &quot;execute&quot;: &quot;unknown&quot;,
+            &quot;receive&quot;: &quot;reportedAtLeastMinimum&quot;,
+            &quot;route&quot;: &quot;completed&quot;,
+            &quot;timeoutMeaning&quot;: &quot;observationDeadlineOnly&quot;,
+            &quot;resend&quot;: &quot;notAuthorized&quot;
+          },
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;kind&quot;: &quot;legacy-lifi&quot;,
+            &quot;trace&quot;: {
+              &quot;traceVersion&quot;: &quot;1.0&quot;,
+              &quot;profile&quot;: &quot;lifi-status-observation-v1&quot;,
+              &quot;intent&quot;: {
+                &quot;requestId&quot;: &quot;demo-A&quot;,
+                &quot;task&quot;: &quot;echo&quot;,
+                &quot;model&quot;: &quot;synthetic-v1&quot;,
+                &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                &quot;expectedOutputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                &quot;sourceChain&quot;: 1,
+                &quot;destinationChain&quot;: 137,
+                &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                &quot;decimals&quot;: 6,
+                &quot;minimumAtomic&quot;: &quot;1000000&quot;,
+                &quot;chargeAtomic&quot;: &quot;1000000&quot;
+              },
+              &quot;events&quot;: [
+                {
+                  &quot;id&quot;: &quot;provider-0&quot;,
+                  &quot;kind&quot;: &quot;provider&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:00Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;status&quot;: &quot;DONE&quot;,
+                    &quot;substatus&quot;: &quot;COMPLETED&quot;,
+                    &quot;receiving&quot;: {
+                      &quot;amount&quot;: &quot;1000000&quot;,
+                      &quot;chainId&quot;: 137,
+                      &quot;token&quot;: {
+                        &quot;address&quot;: &quot;synthetic:USD-A&quot;,
+                        &quot;decimals&quot;: 6
+                      }
+                    },
+                    &quot;vendorExtra&quot;: {
+                      &quot;keep&quot;: [
+                        &quot;native&quot;,
+                        1
+                      ]
+                    }
+                  }
+                },
+                {
+                  &quot;id&quot;: &quot;service-1&quot;,
+                  &quot;kind&quot;: &quot;service&quot;,
+                  &quot;observedAt&quot;: &quot;2026-11-23T10:00:01Z&quot;,
+                  &quot;native&quot;: {
+                    &quot;requestId&quot;: &quot;demo-B&quot;,
+                    &quot;task&quot;: &quot;echo&quot;,
+                    &quot;model&quot;: &quot;synthetic-v1&quot;,
+                    &quot;inputDigest&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+                    &quot;outputDigest&quot;: &quot;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,
+                    &quot;chargeAtomic&quot;: &quot;1000000&quot;,
+                    &quot;destinationChain&quot;: 137,
+                    &quot;assetId&quot;: &quot;synthetic:USD-A&quot;,
+                    &quot;decimals&quot;: 6,
+                    &quot;state&quot;: &quot;succeeded&quot;,
+                    &quot;verificationType&quot;: &quot;synthetic-declaration&quot;
+                  }
+                }
+              ]
+            }
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;cctp-complete&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+          &quot;version&quot;: &quot;1.0&quot;,
+          &quot;traceDigest&quot;: &quot;1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651&quot;,
+          &quot;duplicates&quot;: 0,
+          &quot;observations&quot;: [
+            {
+              &quot;evidenceId&quot;: &quot;iris&quot;,
+              &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+              &quot;status&quot;: &quot;observed&quot;,
+              &quot;send&quot;: &quot;providerMessageObserved&quot;,
+              &quot;verify&quot;: &quot;notPerformed&quot;,
+              &quot;execute&quot;: &quot;unknown&quot;,
+              &quot;receive&quot;: &quot;unknown&quot;,
+              &quot;attestation&quot;: &quot;reportedAvailable&quot;,
+              &quot;finality&quot;: &quot;reportedThresholdMet&quot;,
+              &quot;amountBurnedAtomic&quot;: &quot;5000&quot;,
+              &quot;feeExecutedAtomic&quot;: &quot;10&quot;,
+              &quot;expirationBlock&quot;: &quot;123456&quot;,
+              &quot;expiry&quot;: &quot;destinationHeightNotObserved&quot;,
+              &quot;messageSha256&quot;: &quot;177342f2d40000291a5c2b0de4bfe1523130c32953ee7889ad32f817c509b45e&quot;,
+              &quot;trustDigest&quot;: &quot;5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb&quot;,
+              &quot;amountUnit&quot;: &quot;sourceBurnTokenAtomic&quot;,
+              &quot;burnTokenBytes32&quot;: &quot;0x1111111111111111111111111111111111111111111111111111111111111111&quot;,
+              &quot;mintRecipientBytes32&quot;: &quot;0x2222222222222222222222222222222222222222222222222222222222222222&quot;
+            }
+          ],
+          &quot;resend&quot;: &quot;notAuthorized&quot;,
+          &quot;cryptographicVerification&quot;: &quot;notPerformed&quot;,
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+            &quot;version&quot;: &quot;1.0&quot;,
+            &quot;trust&quot;: {
+              &quot;authority&quot;: &quot;circle-iris-report&quot;,
+              &quot;sourceDomain&quot;: 0,
+              &quot;destinationDomain&quot;: 6,
+              &quot;requiredFinality&quot;: 2000,
+              &quot;cctpVersion&quot;: 2
+            },
+            &quot;query&quot;: {
+              &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+              &quot;eventNonce&quot;: &quot;7&quot;
+            },
+            &quot;observations&quot;: [
+              {
+                &quot;id&quot;: &quot;iris&quot;,
+                &quot;endpoint&quot;: &quot;iris-synthetic&quot;,
+                &quot;startedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;request&quot;: {
+                  &quot;method&quot;: &quot;GET&quot;,
+                  &quot;path&quot;: &quot;/v2/messages/0&quot;,
+                  &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+                },
+                &quot;httpStatus&quot;: 200,
+                &quot;transport&quot;: &quot;response&quot;,
+                &quot;rawBody&quot;: &quot;eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19&quot;
+              }
+            ]
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;cctp-pending&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+          &quot;version&quot;: &quot;1.0&quot;,
+          &quot;traceDigest&quot;: &quot;799402930580a619596ef403693cb808506c1137e298b48feec2207ab2da5834&quot;,
+          &quot;duplicates&quot;: 0,
+          &quot;observations&quot;: [
+            {
+              &quot;evidenceId&quot;: &quot;iris&quot;,
+              &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+              &quot;status&quot;: &quot;observed&quot;,
+              &quot;send&quot;: &quot;providerMessageObserved&quot;,
+              &quot;verify&quot;: &quot;notPerformed&quot;,
+              &quot;execute&quot;: &quot;unknown&quot;,
+              &quot;receive&quot;: &quot;unknown&quot;,
+              &quot;attestation&quot;: &quot;pending&quot;,
+              &quot;finality&quot;: &quot;unknown&quot;,
+              &quot;amountBurnedAtomic&quot;: null,
+              &quot;feeExecutedAtomic&quot;: null,
+              &quot;expirationBlock&quot;: null,
+              &quot;expiry&quot;: &quot;destinationHeightNotObserved&quot;,
+              &quot;messageSha256&quot;: null,
+              &quot;trustDigest&quot;: &quot;5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb&quot;,
+              &quot;amountUnit&quot;: &quot;sourceBurnTokenAtomic&quot;
+            }
+          ],
+          &quot;resend&quot;: &quot;notAuthorized&quot;,
+          &quot;cryptographicVerification&quot;: &quot;notPerformed&quot;,
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+            &quot;version&quot;: &quot;1.0&quot;,
+            &quot;trust&quot;: {
+              &quot;authority&quot;: &quot;circle-iris-report&quot;,
+              &quot;sourceDomain&quot;: 0,
+              &quot;destinationDomain&quot;: 6,
+              &quot;requiredFinality&quot;: 2000,
+              &quot;cctpVersion&quot;: 2
+            },
+            &quot;query&quot;: {
+              &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+              &quot;eventNonce&quot;: &quot;7&quot;
+            },
+            &quot;observations&quot;: [
+              {
+                &quot;id&quot;: &quot;iris&quot;,
+                &quot;endpoint&quot;: &quot;iris-synthetic&quot;,
+                &quot;startedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;request&quot;: {
+                  &quot;method&quot;: &quot;GET&quot;,
+                  &quot;path&quot;: &quot;/v2/messages/0&quot;,
+                  &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+                },
+                &quot;httpStatus&quot;: 200,
+                &quot;transport&quot;: &quot;response&quot;,
+                &quot;rawBody&quot;: &quot;eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoicGVuZGluZyIsIm1lc3NhZ2UiOiIweDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNlODAwMDAwN2QwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEzODgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDFlMjQwIiwiYXR0ZXN0YXRpb24iOiIweDEyMzQiLCJmb3J3YXJkU3RhdGUiOiJFWEVDVVRFRF9VTlRSVVNURUQiLCJhcmJpdHJhcnkiOiJwcmVzZXJ2ZSJ9XX0=&quot;
+              }
+            ]
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;cctp-wrong-tx&quot;,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;g6-conformance-acceptance/1.0&quot;,
+        &quot;status&quot;: &quot;INTERPRETED&quot;,
+        &quot;producer&quot;: {
+          &quot;apiVersion&quot;: &quot;2.0&quot;,
+          &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+          &quot;version&quot;: &quot;1.0&quot;,
+          &quot;traceDigest&quot;: &quot;7d272ddf84335ee2fe74f0afbc1fb9e881d25ce5c72cfd4a0c6b5e337087a0e7&quot;,
+          &quot;duplicates&quot;: 0,
+          &quot;observations&quot;: [
+            {
+              &quot;evidenceId&quot;: &quot;iris&quot;,
+              &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+              &quot;status&quot;: &quot;txBindingUnknown&quot;,
+              &quot;send&quot;: &quot;unknown&quot;,
+              &quot;verify&quot;: &quot;notPerformed&quot;,
+              &quot;execute&quot;: &quot;unknown&quot;,
+              &quot;receive&quot;: &quot;unknown&quot;,
+              &quot;attestation&quot;: &quot;unknown&quot;,
+              &quot;finality&quot;: &quot;unknown&quot;,
+              &quot;amountBurnedAtomic&quot;: null,
+              &quot;feeExecutedAtomic&quot;: null,
+              &quot;expirationBlock&quot;: null,
+              &quot;expiry&quot;: &quot;destinationHeightNotObserved&quot;,
+              &quot;messageSha256&quot;: null,
+              &quot;trustDigest&quot;: &quot;5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb&quot;,
+              &quot;amountUnit&quot;: &quot;sourceBurnTokenAtomic&quot;
+            }
+          ],
+          &quot;resend&quot;: &quot;notAuthorized&quot;,
+          &quot;cryptographicVerification&quot;: &quot;notPerformed&quot;,
+          &quot;original&quot;: {
+            &quot;apiVersion&quot;: &quot;2.0&quot;,
+            &quot;profile&quot;: &quot;circle-iris-cctp-v2-observation-v1&quot;,
+            &quot;version&quot;: &quot;1.0&quot;,
+            &quot;trust&quot;: {
+              &quot;authority&quot;: &quot;circle-iris-report&quot;,
+              &quot;sourceDomain&quot;: 0,
+              &quot;destinationDomain&quot;: 6,
+              &quot;requiredFinality&quot;: 2000,
+              &quot;cctpVersion&quot;: 2
+            },
+            &quot;query&quot;: {
+              &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+              &quot;eventNonce&quot;: &quot;7&quot;
+            },
+            &quot;observations&quot;: [
+              {
+                &quot;id&quot;: &quot;iris&quot;,
+                &quot;endpoint&quot;: &quot;iris-synthetic&quot;,
+                &quot;startedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;observedAt&quot;: &quot;2026-11-30T12:00:00Z&quot;,
+                &quot;request&quot;: {
+                  &quot;method&quot;: &quot;GET&quot;,
+                  &quot;path&quot;: &quot;/v2/messages/0&quot;,
+                  &quot;transactionHash&quot;: &quot;0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+                },
+                &quot;httpStatus&quot;: 200,
+                &quot;transport&quot;: &quot;response&quot;,
+                &quot;rawBody&quot;: &quot;eyJzb3VyY2VUeEhhc2giOiIweGJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19&quot;
+              }
+            ]
+          }
+        },
+        &quot;cryptographicProof&quot;: &quot;not-performed-by-this-path&quot;,
+        &quot;serviceExecution&quot;: &quot;not-proven&quot;,
+        &quot;settlement&quot;: &quot;not-proven&quot;,
+        &quot;quality&quot;: &quot;not-proven&quot;
+      }
+    }
+  ],
+  &quot;quota&quot;: {
+    &quot;profile&quot;: &quot;lab-budget-recovery-v1&quot;,
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;storeId&quot;: &quot;88223e7ee3eb4a06b1da2057ebf6b774&quot;,
+    &quot;unit&quot;: &quot;LAB&quot;,
+    &quot;scale&quot;: 2,
+    &quot;quota&quot;: {
+      &quot;capMinor&quot;: 1000,
+      &quot;heldMinor&quot;: 0,
+      &quot;committedNetMinor&quot;: 125,
+      &quot;pendingRefundMinor&quot;: 0,
+      &quot;usedMinor&quot;: 125,
+      &quot;availableMinor&quot;: 875
+    },
+    &quot;reconciliation&quot;: {
+      &quot;nativeEffects&quot;: 1,
+      &quot;pendingPlans&quot;: 0,
+      &quot;uncertainNativeEffects&quot;: 0
+    }
+  },
+  &quot;limits&quot;: [
+    &quot;Synthetic LAB/scale2 only&quot;,
+    &quot;Signature nonce replay is process-local; charge idempotence is a separate G2 property&quot;,
+    &quot;Attestation availability and reported LI.FI delivery do not prove cryptographic verification, execution or settlement&quot;,
+    &quot;Operator supplies trust/expected context; no general authorization service&quot;
+  ]
+}
+</pre></details></html>

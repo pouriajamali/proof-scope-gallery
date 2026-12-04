@@ -1,0 +1,98 @@
+[
+  {
+    "id": "development-issuer-0",
+    "label": "S:signature"
+  },
+  {
+    "id": "development-output-0",
+    "label": "S:binding"
+  },
+  {
+    "id": "development-signature-0",
+    "label": "U:signature"
+  },
+  {
+    "id": "development-expired-0",
+    "label": "U:signature"
+  },
+  {
+    "id": "development-request-0",
+    "label": "U:binding"
+  },
+  {
+    "id": "development-bytes-0",
+    "label": "U:binding"
+  },
+  {
+    "id": "development-quality-0",
+    "label": "U:limits"
+  },
+  {
+    "id": "development-rights-0",
+    "label": "U:limits"
+  },
+  {
+    "id": "holdout-issuer-0",
+    "label": "S:signature"
+  },
+  {
+    "id": "holdout-issuer-1",
+    "label": "S:signature"
+  },
+  {
+    "id": "holdout-output-0",
+    "label": "S:binding"
+  },
+  {
+    "id": "holdout-output-1",
+    "label": "S:binding"
+  },
+  {
+    "id": "holdout-signature-0",
+    "label": "U:signature"
+  },
+  {
+    "id": "holdout-signature-1",
+    "label": "U:signature"
+  },
+  {
+    "id": "holdout-expired-0",
+    "label": "U:signature"
+  },
+  {
+    "id": "holdout-expired-1",
+    "label": "U:signature"
+  },
+  {
+    "id": "holdout-request-0",
+    "label": "U:binding"
+  },
+  {
+    "id": "holdout-request-1",
+    "label": "U:binding"
+  },
+  {
+    "id": "holdout-bytes-0",
+    "label": "U:binding"
+  },
+  {
+    "id": "holdout-bytes-1",
+    "label": "U:binding"
+  },
+  {
+    "id": "holdout-quality-0",
+    "label": "U:limits"
+  },
+  {
+    "id": "holdout-quality-1",
+    "label": "U:limits"
+  },
+  {
+    "id": "holdout-rights-0",
+    "label": "U:limits"
+  },
+  {
+    "id": "holdout-rights-1",
+    "label": "U:limits"
+  }
+]

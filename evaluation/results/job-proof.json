@@ -1,0 +1,18 @@
+{
+  "schema": "g2-owned-windows-job-v1",
+  "timeoutSeconds": 180,
+  "processLimit": 32,
+  "memoryBytes": 2147483648,
+  "cpuAffinityMask": 3,
+  "cpuAffinityCount": 2,
+  "killOnClose": true,
+  "pid": 19876,
+  "suspendedBeforeAssignment": true,
+  "membershipBeforeResume": true,
+  "kernelActiveBeforeResume": 1,
+  "exitCode": 0,
+  "terminalActiveProcesses": 0,
+  "totalOwnedProcesses": 34,
+  "peakJobMemoryBytes": 240918528,
+  "outcome": "pass"
+}

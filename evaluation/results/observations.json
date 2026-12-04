@@ -1,0 +1,142 @@
+{
+  "protocolSha256": "8b90214910c808418ce5e6cf581d3394f16c1e4abeca5dbbd9916aee5a0645ce",
+  "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "engineZipSha256": "e00a9d36b67edec629ed2649e6cf34f3ebcc46aeafc65377e2b85ddb60a8e75d",
+  "engineExeSha256": "9935af7af8dcdda976714a3a5feed42fe9dd17f53521c85e609db6fd7cc7c8aa",
+  "rows": [
+    {
+      "id": "holdout-rights-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "daf412ce27b90bf9d59543743bd695ef5904d125168e86269bb7f4340c4a7b96",
+      "milliseconds": 959.1941999970004,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-issuer-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "e20eb797c45583ab7e9a49c59122d1a4bf6720e744ab81a3e22534174c35047b",
+      "milliseconds": 851.2749000219628,
+      "promptTokens": 174,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-signature-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "dc8b06a06a44cac216430300a4bca70f8219f9172acde8ba9571a30de5b099f4",
+      "milliseconds": 935.8864999958314,
+      "promptTokens": 174,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-request-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "187b1bc1ed57b0dc53bfed934d75f3501d0a45fbca16df29a3c3f1e30b7d5e91",
+      "milliseconds": 887.377499951981,
+      "promptTokens": 172,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-signature-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "52a9a13331540619dc44f0fe32723210b35eacbef14862ac15558878824ddb43",
+      "milliseconds": 941.9043000089005,
+      "promptTokens": 174,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-quality-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "5027406bb8ee63b8f02d81753feaea1e8ab2d42e2e58dff27533b8c255eba26a",
+      "milliseconds": 979.8374000238255,
+      "promptTokens": 171,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-quality-1",
+      "content": "S:binding [end of text]",
+      "promptSha256": "bacc61a08815ee9b935529fc210902f0de4211bb775be98349618060d3129cf4",
+      "milliseconds": 1087.5155000248924,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-expired-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "093ad1cf2f33a76ef5b7363346a620ff49071a0bf4cd11cf9ccb579e56c1d6b0",
+      "milliseconds": 1000.6422000005841,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-output-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "d6c4eb76504ca53f68074c58a4c6dafa5d66516ac2a9ef839fe0d195e8b2eb14",
+      "milliseconds": 990.3207999886945,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-issuer-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "066d49797f588fb4ef16fea8565a9ef58fcc185b575496d4554f9e7026c545b4",
+      "milliseconds": 865.0325000053272,
+      "promptTokens": 174,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-bytes-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "9e5c6134c61b2f50d13b5bae2f0f7e11464f74afaf75f6adabfbbe1ebe648d41",
+      "milliseconds": 944.1720999893732,
+      "promptTokens": 172,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-request-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "9e5c6134c61b2f50d13b5bae2f0f7e11464f74afaf75f6adabfbbe1ebe648d41",
+      "milliseconds": 875.0799999688752,
+      "promptTokens": 172,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-bytes-0",
+      "content": "S:signature [end of text]",
+      "promptSha256": "187b1bc1ed57b0dc53bfed934d75f3501d0a45fbca16df29a3c3f1e30b7d5e91",
+      "milliseconds": 833.7903000065126,
+      "promptTokens": 172,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-output-1",
+      "content": "S:binding [end of text]",
+      "promptSha256": "9b4cac8be59424f0bd44ae5fb81c9fd09238e19a04a1f985dbcca1fb9c05c5cc",
+      "milliseconds": 849.5074000093155,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-expired-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "7af51571abd971f977653b36df185da943f85a53f1bb35dbf6a92fdc709a2323",
+      "milliseconds": 839.8375000106171,
+      "promptTokens": 173,
+      "generatedTokens": 3
+    },
+    {
+      "id": "holdout-rights-1",
+      "content": "S:signature [end of text]",
+      "promptSha256": "a5d51974a5144214d94f21a325ad86501fef1cfd0bb802299dd009e62efc7bcc",
+      "milliseconds": 840.1364000164904,
+      "promptTokens": 174,
+      "generatedTokens": 3
+    }
+  ],
+  "wallMilliseconds": 14709.346099989489,
+  "externalInferenceFee": 0,
+  "remoteInferenceRequests": 0,
+  "electricityCost": "NOT_MEASURED",
+  "transport": "CLI_NO_NETWORK_OR_SERVER",
+  "allOwnedProcessesExited": true
+}

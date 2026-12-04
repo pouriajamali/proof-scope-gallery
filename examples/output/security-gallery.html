@@ -1,0 +1,1040 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Scope Gallery</title><style>
+body{margin:0;background:#0b1723;color:#e6edf3;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:40px 24px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;max-width:850px}p{max-width:80ch;color:#bdcddd}a{color:#82d5ee}
+.eyebrow{color:#82d5ee;font-weight:700;letter-spacing:.1em}.notice{border-left:4px solid #e6ad63;padding:12px 20px;background:#162535}
+table{border-collapse:collapse;min-width:750px;width:100%}th,td{padding:12px;text-align:left;border-bottom:1px solid #304254}th{color:#a9c2d8}
+.scroll{overflow:auto}.status{font-size:.8rem;font-weight:700}.pass{color:#83dbb0}.other{color:#f1bc7b}article{border:1px solid #304254;border-radius:12px;padding:18px;margin:20px 0}
+pre{overflow:auto;max-height:420px;background:#08111a;padding:14px;font-size:.8rem}summary{cursor:pointer;color:#82d5ee}code{overflow-wrap:anywhere}
+</style><main><div class="eyebrow">PROOF SCOPE GALLERY · ONE VC PROFILE</div>
+<h1>A valid signature can support the wrong request.</h1>
+<p>The same runner checks real Ed25519 signatures with jose, then checks public request binding and the requested claim. Each column answers a different question.</p>
+<div class="notice"><strong>A signature is an issuer statement.</strong> No computation proof, model quality, data rights, TEE/GPU or payment settlement is established by this profile. Green cells do not imply those claims.</div>
+<p>11/11 scenarios matched fixed expected outcomes. Local verification: 7.72 ms; CPU only. Fixed fixture evaluation time: 2026-01-02T12:00:00.000Z. This is not a performance benchmark or a current credential-validity check.</p>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Signature</th><th>Credential</th><th>Binding</th><th>Claim scope</th><th>Accepted</th></tr></thead><tbody>
+<tr><td><a href="#valid">valid</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">SUPPORTED</span></td><td>true</td></tr><tr><td><a href="#tampered">tampered</a></td><td><span class="status other">FAIL</span></td><td><span class="status other">NOT_RUN</span></td><td><span class="status other">NOT_RUN</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#wrong-request">wrong-request</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status other">FAIL</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#wrong-domain">wrong-domain</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status other">FAIL</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#expired">expired</a></td><td><span class="status pass">PASS</span></td><td><span class="status other">FAIL</span></td><td><span class="status other">NOT_RUN</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#revoked">revoked</a></td><td><span class="status pass">PASS</span></td><td><span class="status other">FAIL</span></td><td><span class="status other">NOT_RUN</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#future-observation">future-observation</a></td><td><span class="status pass">PASS</span></td><td><span class="status other">FAIL</span></td><td><span class="status other">NOT_RUN</span></td><td><span class="status pass">SUPPORTED</span></td><td>false</td></tr><tr><td><a href="#rotated-key">rotated-key</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">SUPPORTED</span></td><td>true</td></tr><tr><td><a href="#quality-unsupported">quality-unsupported</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status other">UNSUPPORTED</span></td><td>false</td></tr><tr><td><a href="#consume-first">consume-first</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">SUPPORTED</span></td><td>true · replay PASS</td></tr><tr><td><a href="#consume-replayed">consume-replayed</a></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">PASS</span></td><td><span class="status pass">SUPPORTED</span></td><td>false · replay FAIL</td></tr>
+</tbody></table></div>
+<article id="valid"><h2>valid</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: All expected public fields matched</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;valid&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    true
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    true
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: true,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;All expected public fields matched&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="tampered"><h2>tampered</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: ERR_JWS_SIGNATURE_VERIFICATION_FAILED</li><li><strong>credential</strong>: No trusted credential yet</li><li><strong>binding</strong>: No verified fields yet</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;tampered&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;ERR_JWS_SIGNATURE_VERIFICATION_FAILED&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;NOT_RUN&quot;,
+      &quot;reason&quot;: &quot;No trusted credential yet&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;NOT_RUN&quot;,
+      &quot;reason&quot;: &quot;No verified fields yet&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ]
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="wrong-request"><h2>wrong-request</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: Mismatched fields: requestId</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;wrong-request&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Mismatched fields: requestId&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="wrong-domain"><h2>wrong-domain</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: Mismatched fields: domain</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;wrong-domain&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Mismatched fields: domain&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="expired"><h2>expired</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Credential not yet valid or expired</li><li><strong>binding</strong>: No verified fields yet</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;expired&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Credential not yet valid or expired&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;NOT_RUN&quot;,
+      &quot;reason&quot;: &quot;No verified fields yet&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="revoked"><h2>revoked</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Issuer mismatch or locally revoked key</li><li><strong>binding</strong>: No verified fields yet</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;revoked&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Issuer mismatch or locally revoked key&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;NOT_RUN&quot;,
+      &quot;reason&quot;: &quot;No verified fields yet&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="future-observation"><h2>future-observation</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Receipt observation is in the future</li><li><strong>binding</strong>: No verified fields yet</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;future-observation&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    &quot;NOT_RUN&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Receipt observation is in the future&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;NOT_RUN&quot;,
+      &quot;reason&quot;: &quot;No verified fields yet&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:01.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="rotated-key"><h2>rotated-key</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: All expected public fields matched</li><li><strong>scope</strong>: request-binding</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;rotated-key&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    true
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    true
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: true,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;All expected public fields matched&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="quality-unsupported"><h2>quality-unsupported</h2><p>Requested claim: <code>quality</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: All expected public fields matched</li><li><strong>scope</strong>: This signature profile does not prove quality</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;quality-unsupported&quot;,
+  &quot;claim&quot;: &quot;quality&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;NOT_USED&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;All expected public fields matched&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;UNSUPPORTED&quot;,
+      &quot;reason&quot;: &quot;This signature profile does not prove quality&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="consume-first"><h2>consume-first</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: All expected public fields matched</li><li><strong>scope</strong>: request-binding</li><li><strong>replay</strong>: First use consumed in this process-local store</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;consume-first&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    true
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    true
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: true,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;All expected public fields matched&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    },
+    &quot;replay&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;First use consumed in this process-local store&quot;
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article><article id="consume-replayed"><h2>consume-replayed</h2><p>Requested claim: <code>request-binding</code>. Expected/actual matched: <strong>true</strong>.</p>
+<ul><li><strong>signature</strong>: jose compactVerify accepted the Ed25519 signature</li><li><strong>credential</strong>: Pinned issuer/key and local validity policy accepted</li><li><strong>binding</strong>: All expected public fields matched</li><li><strong>scope</strong>: request-binding</li><li><strong>replay</strong>: Request/domain/nonce already consumed</li></ul>
+<details><summary>Inspect public witness, expected context and verifier output</summary><pre>{
+  &quot;id&quot;: &quot;consume-replayed&quot;,
+  &quot;claim&quot;: &quot;request-binding&quot;,
+  &quot;expectedOutcome&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    false
+  ],
+  &quot;actual&quot;: [
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;PASS&quot;,
+    &quot;FAIL&quot;,
+    false
+  ],
+  &quot;result&quot;: {
+    &quot;profile&quot;: &quot;vc-jws-eddsa-receipt/0.1.0&quot;,
+    &quot;accepted&quot;: false,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;jose compactVerify accepted the Ed25519 signature&quot;
+    },
+    &quot;credential&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;Pinned issuer/key and local validity policy accepted&quot;
+    },
+    &quot;binding&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;reason&quot;: &quot;All expected public fields matched&quot;
+    },
+    &quot;scope&quot;: {
+      &quot;status&quot;: &quot;SUPPORTED&quot;,
+      &quot;reason&quot;: &quot;request-binding&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Issuer assertions do not prove execution, quality, data rights or payment settlement.&quot;
+    ],
+    &quot;publicCredential&quot;: {
+      &quot;@context&quot;: [
+        &quot;https://www.w3.org/ns/credentials/v2&quot;,
+        {
+          &quot;serviceReceipt&quot;: {
+            &quot;@id&quot;: &quot;urn:proof-scope:serviceReceipt&quot;,
+            &quot;@type&quot;: &quot;@json&quot;
+          }
+        }
+      ],
+      &quot;id&quot;: &quot;urn:receipt:task-A&quot;,
+      &quot;type&quot;: [
+        &quot;VerifiableCredential&quot;,
+        &quot;urn:proof-scope:ServiceReceiptCredential&quot;
+      ],
+      &quot;issuer&quot;: &quot;https://issuer.example.test&quot;,
+      &quot;validFrom&quot;: &quot;2026-01-01T00:00:00.000Z&quot;,
+      &quot;validUntil&quot;: &quot;2026-01-03T00:00:00.000Z&quot;,
+      &quot;credentialSubject&quot;: {
+        &quot;id&quot;: &quot;urn:task:A&quot;,
+        &quot;serviceReceipt&quot;: {
+          &quot;schema&quot;: &quot;service-receipt/0.1.0&quot;,
+          &quot;requestId&quot;: &quot;urn:task:A&quot;,
+          &quot;inputDigest&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+          &quot;outputDigest&quot;: &quot;sha256:3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5&quot;,
+          &quot;model&quot;: {
+            &quot;id&quot;: &quot;urn:model:synthetic-uppercase&quot;,
+            &quot;version&quot;: &quot;1.0.0&quot;
+          },
+          &quot;code&quot;: {
+            &quot;version&quot;: &quot;synthetic-uppercase/1.0.0&quot;,
+            &quot;digest&quot;: &quot;sha256:8c04131bffe078c15587e350df5af5a676c43d111c7e6f813e12f9490b67790d&quot;
+          },
+          &quot;quote&quot;: {
+            &quot;id&quot;: &quot;urn:quote:A&quot;,
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;3&quot;
+          },
+          &quot;charge&quot;: {
+            &quot;asset&quot;: &quot;USD&quot;,
+            &quot;unit&quot;: &quot;microusd&quot;,
+            &quot;amount&quot;: &quot;2&quot;
+          },
+          &quot;domain&quot;: &quot;urn:proof-scope:gallery&quot;,
+          &quot;nonce&quot;: &quot;synthetic-nonce-A&quot;,
+          &quot;observedAt&quot;: &quot;2026-01-02T12:00:00.000Z&quot;,
+          &quot;execution&quot;: {
+            &quot;type&quot;: &quot;issuer-asserted&quot;,
+            &quot;status&quot;: &quot;succeeded&quot;
+          }
+        }
+      }
+    },
+    &quot;replay&quot;: {
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;reason&quot;: &quot;Request/domain/nonce already consumed&quot;
+    }
+  },
+  &quot;matchesExpected&quot;: true
+}</pre></details></article>
+<p>Witness origin: Original synthetic security cases; real jose verifier; nonce store exists only for this process. Raw private input and signing private keys are absent. Replay uses a public JWK and signed token; a witness-supplied demo key is not independently trusted identity.</p>
+<p>Sources: <a href="https://github.com/panva/jose">jose verifier</a> · <a href="https://www.w3.org/TR/2025/REC-vc-jose-cose-20250515/">W3C VC securing mechanism</a></p></main></html>

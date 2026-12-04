@@ -1,78 +1,87 @@
-# Proof Scope Gallery
+# Proof Scope Gallery 1.0.0
 
-**A valid signature can accompany a receipt for the wrong request.**
-This CPU-only project separates an existing verifier's cryptographic result,
-public request/model/input/output binding, and unsupported claims.
+**A valid signature can support the wrong request.** This offline gallery separates
+real Ed25519 verification, request/model/input/output binding, issuer assertions,
+quality, data rights, authority and settlement.
 
-The first profile is a constrained VC JWS service receipt, verified by pinned
-`jose@6.2.18` with Ed25519. This proves an authentic statement under a configured
-key. It does not prove computation, model quality, data rights or payment settlement.
-It is an educational application profile, not a general VC validator or an audit.
+Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
+Copyright (c) 2026 Pouria Jamali. MIT; original dependency notices are retained.
 
-## Run
+## Core: Node.js only
 
-Requires Node.js 22.14+ and npm. Installation needs registry access; tests run
-offline, without accounts, tokens, secrets, paid infrastructure, models or GPUs.
+Requires Node.js 22.14+ and npm. Install the pinned `jose` 6.2.18 once (registry
+access), or use the hash-checked local runtime overlay. All execution below is
+offline. No accounts, real funds, real private keys, model or GPU are required.
 
 ```sh
 npm ci --ignore-scripts
 npm test
 npm run demo
-npm run gallery
-# Open artifacts/gallery.html in a browser; it needs no server.
-# Export and independently replay the public signed witness:
+node src/cli.mjs --security --html artifacts/security.html
 node src/cli.mjs --witness artifacts/public-witness.json
 node src/cli.mjs --replay artifacts/public-witness.json
+node tools/check_contract.mjs
 ```
 
-P1 includes real signature verification, a separate Node crypto cross-check,
-tampered output, valid signatures for wrong requests/models, and unsupported
-claims. Fixtures are newly authored synthetic data. Demo signing keys are
-ephemeral and are never written to disk.
+The default gallery has 8 fixed expected outcomes. The security gallery exercises
+11 cases using the same actual verifier: signature tamper, wrong request/domain,
+expiry, future observation, revocation, rotation, unsupported quality and replay.
+Open the generated standalone HTML; no server or external scripts are needed.
+No visual-rendering certification is claimed; content and escaping are tested.
 
-Read the [profile and claim matrix](docs/profile.md). The signed payload is a
-public credential; raw private input is absent, but hashes do not provide privacy
-for low entropy inputs. The caller supplies the expected context, clock and
-pinned issuer keys. A compromised trusted issuer can sign false statements.
+The receipt/profile remain 0.1.0, compatible with accepted G6 commit
+`36f2cb3cb08e5a594cc0b34e7568f60d5cebdaa8`; the library distribution is 1.0.0.
+This is a constrained VC profile, not a general VC validator or security audit.
+Read the [claim matrix](docs/profile.md) and [CMP-06 contract](contracts/cmp06/README.md).
 
-## Consume a receipt
+## Actual CMP-02 / CMP-03 consumer: separate prerequisites
+
+The full Python consumer additionally needs **Python 3.13 / SQLite >=3.37,
+Windows x64, installed .NET 10 runtime, and the exact pinned native runtime files**.
+The Node core/npm package alone does not contain native G2 integration.
+Use the source archive and separately supplied runtime overlay:
 
 ```sh
-node examples/consume-receipt.mjs
+python -B tools/install_runtime.py PATH_TO_RUNTIME_OVERLAY.zip
+python -B tools/check_runtime.py
+python -B tools/run_bounded.py check_evidence_profiles.py fresh-local-suite
+python -B tools/demo_consumer.py --out artifacts/fresh-consumer-demo
 ```
 
-The [versioned consumer boundary](docs/consumer-contract.md) keeps payment
-observations, missing/failed output, bound signed output and an offline permission
-check separate. It uses synthetic uppercase text, not a model or GPU. G6-owned
-fixtures are not a live integration or a replacement for G2/G3 enforcement.
-Current G2 trace v1.0 does not support this cryptographic receipt type; the adapter
-reports that incompatibility explicitly and preserves the original proof type.
+The suite invokes real G2 Budget/NativeLab and LI.FI/CCTP producer code, not only
+expected fixtures. Positive/negative cases preserve receipt bytes, integer units,
+UNKNOWN/HOLD and native observations. There is **no conversion** from USD/token
+amounts into LAB/scale2. Actual response loss after a native commit is recovered
+with the same saved identity. Two stores do not form a global transaction.
+See [integration and acquisition](docs/integration.md) and [all prerequisites](docs/prerequisites.md).
 
-`verifyOnce` adds [process-local replay handling](docs/hardening.md) to the
-stateless verifier. Expiry, domain, nonce, rotation and local revocation have
-separate negative cases. The in-memory replay store is lost on restart and does
-not protect multiple processes. The [AI comparison](docs/ai-evaluation.md) remains
-deferred; its explanation guard and scorer tests are not model evaluation.
+For a trusted local operator, `--verify proof.json` verifies one public envelope;
+`--once-batch proofs.json` uses one memory nonce store for an ordered batch.
+The Python `consumer` CLI exposes fixture/create/consume/recover/conformance/check.
+Trust keys, expected context, clock and intent are operator inputs, not agent
+choices. The consumer is not an authenticated public service or authority engine.
 
-## Delivery state
+## Evidence and limits
 
-The offline gallery displays fixed expected and actual outcomes and the complete
-public witness/rejection reasons. UI and CLI call the same verifier. Replaying
-the exported witness uses a fixed historical fixture time, not today's time or
-an online identity lookup. Synthetic signatures change between generations;
-replaying an exported witness preserves its exact bytes and outcomes.
+Local validation: 52 Node tests; 12 integration tests, including 49 actual LI.FI
+and 19 actual CCTP cases; CMP-06 frozen positive/negative contract corpus. Exact
+source/archive hashes and clean-directory reproduction are recorded with delivery.
+CI is prohibited. Earlier linked CI runs are historical, never current evidence.
 
-P0–P3 and the bounded P5 hardening are implemented; see the precise
-[phase evidence and limits](docs/phases.md). P4 empirical AI comparison and P6
-independent consumption are deferred. Only one VC profile is implemented.
-Hosted CI is now prohibited by owner instruction; use local tests only. The old
-workflow is archived outside the runnable workflow directory. Earlier CI links
-and downloadable artifacts are historical evidence for their named commits;
-see the [current CI policy](docs/ci-policy.md).
-This is a preview from source, not a published package or production service.
+The [bounded local model pilot](docs/ai-evaluation.md) was negative: fixed rule
+16/16 exact, model 0/16 strict exact attribution, 16/16 raw-format errors, and
+12/12 unsupported cases received a support-label attempt. Raw engine output
+includes an end-of-text marker; the strict raw and separate sensitivity results
+are retained. This tiny related synthetic corpus is not a general AI benchmark.
+The model cannot change verifier, permission, budget or tool decisions.
 
-Small reproducible boundary cases are welcome; see [CONTRIBUTING](CONTRIBUTING.md).
+Signature nonce replay protection is **one-process memory only**. Restart and
+multiple processes need a separate suitable store. G2's persisted charge
+idempotence is a different property, not persistent signature replay protection.
+No ZK/TEE/prover, real settlement, model execution, quality or rights are proved.
 
-## License
-
-MIT. See [LICENSE](LICENSE); `jose` is separately MIT licensed.
+G3 has a documented same-owner consumption of CMP-06; G6 now consumes the pinned
+CMP-02/03 producers itself. This is not outside adoption or market demand. G2's
+acceptance of CMP-06 remains independently unverified. No second VC/TEE/ZK profile
+was needed or started. See [phase closure](docs/phases.md), [contribution guide](CONTRIBUTING.md),
+[notices](NOTICE.md) and [CI policy](docs/ci-policy.md).

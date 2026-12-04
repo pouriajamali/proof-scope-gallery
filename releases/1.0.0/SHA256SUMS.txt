@@ -1,0 +1,4 @@
+d5ef0df3bb91d42e85f2ecdca1cce3343d6b5f43782e59aaf5601894afa76aa6  proof-scope-gallery-1.0.0-source.zip
+8f438d87f973211fbed93bff86773e8dedbd8e1007baab8707bad56f299f655d  proof-scope-gallery-cmp06-0.1.0.zip
+73522989d043378118062390e2d64d27a42178191ed554832a228f531de81983  proof-scope-gallery-1.0.0-windows-x64-runtime.zip
+5926323a931260d178abd143a84712c12e704685c3515e11fb7603e33bf8fd49  proof-scope-gallery-1.0.0.tgz

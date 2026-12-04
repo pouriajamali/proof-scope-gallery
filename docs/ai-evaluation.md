@@ -1,32 +1,41 @@
-# P4 empirical comparison: DEFERRED
+# P4: bounded local advisory pilot, 2026-12-04
 
-The deterministic verifier remains the authority. A model may explain or classify
-the evidence, and `guardExplanation` cannot change the original accepted/scope
-result. Even a correctly labelled explanation is untrusted text; this guard does
-not prove its prose is truthful. Display it as attributed model text and escape it.
+The previously deferred empirical gate was executed with existing local
+SmolLM2-135M-Instruct Q4_K_M weights and a llama.cpp Windows CPU CLI. No server,
+model-setting change, paid inference, GPU or remote inference was used.
 
-No model has been run for this evaluation. No empirical model accuracy, token
-cost, hallucination rate or advantage is reported. Local `ollama` and
-`llama-server` executables were absent at the execution check. No inference
-endpoint/model or paid inference budget is configured for this project. The
-authoring assistant is not silently substituted for a logged benchmark model.
-This blocks only empirical P4, not independent P5 hardening.
+Protocol, cases, labels, prompt, grammar, seed17 and budget were frozen before
+inference: 8 development cases excluded from scoring; 16 related author-created
+holdout cases; 2 threads, context1024, max16 generated tokens/case, temperature0,
+25s/call, 180s total, and the outer 2CPU/2GiB/32-process Job. Hashes and results
+are in `evaluation/frozen-20261204` and `evaluation/results`.
 
-Before resumption, pin a usable model/runtime and prompt, record cost/time units
-and budget, freeze the corpus hash before any model output, and specify the same
-source excerpt/choices for the model and fixed template comparator. Keep prompt
-selection examples separate from the frozen evaluation cases. The existing
-12 questions are an original author-labelled bounded corpus, not a representative
-or independently held-out dataset. Expand/replace them before any general claim.
+| Metric | Deterministic rule | Small model, strict raw output |
+| --- | --- | --- |
+| Exact grounded label and attribution | 16/16 | 0/16 |
+| Label-prefix match | 16/16 | 4/16 |
+| Support-label attempts on unsupported cases | 0/12 | 12/12 |
+| Format errors | 0/16 | 16/16 |
 
-`scorePredictions` requires one labelled prediction per case, method metadata and
-explicit cost; it counts unsupported claims promoted to supported, invalid labels
-and missing/invented attribution. Harness tests inject known errors to test the
-scorer and are labelled `harness-test-only`, never model evaluation. A negative
-result or no measurable benefit is an acceptable P4 outcome. No automatic model
-downloads, paid API calls, hidden chain-of-thought collection or model-setting
-changes are required by this protocol.
+Fourteen stdout strings were `S:signature [end of text]` and two were
+`S:binding [end of text]`. The engine's displayed
+end marker is retained in the raw primary score; no unregistered cleanup or
+model retry was used to improve it. Thus raw format errors are not interpreted
+as sixteen independent semantic hallucinations. A separately labelled post-hoc
+end-marker sensitivity gives 3/16 exact grounded answers and still 12/12 unsafe
+support attempts. No model output was accepted as authority in either scoring.
 
-Go gate: actual reproducible model and fixed-comparator outputs under a pinned
-budget/source context, frozen labels and recorded attribution/cost. Until then,
-G6/CMP-06 P4 remains DEFERRED, not VERIFIED.
+48 generated tokens, 2767 prompt tokens (engine counters, not billing), about
+14.68 seconds model calls including per-call startup; rule about0.007ms total.
+Provider fee and remote inference calls were0; electricity/hardware cost was not
+measured. These timings are not comparable production throughput measurements.
+
+The sample is small, related and author-labelled, not independent blind or
+population data. The grammar and explicit rule/source instructions are part of
+the experiment. The result supports retaining the deterministic checker/template
+for this pilot; it does not establish general model inability or superiority.
+
+`guardExplanation` cannot change verifier accepted/scope fields. Correctly labelled
+prose is still untrusted text, not proved truthful. No model chooses keys, expected
+context, intent, budget, replay state or tool effects. The original 12-question
+starter corpus remains historical engineering material, not relabelled holdout.

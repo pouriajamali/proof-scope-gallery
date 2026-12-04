@@ -1,0 +1,29 @@
+{
+  "schema": "g6-packages/1",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "name": "proof-scope-gallery-1.0.0-source.zip",
+      "bytes": 166971,
+      "sha256": "d5ef0df3bb91d42e85f2ecdca1cce3343d6b5f43782e59aaf5601894afa76aa6",
+      "manifestSha256": "79d5acfdcaac905c78d1d0908f9f802f6f476b4475a36928844221b6d45b5aa8"
+    },
+    {
+      "name": "proof-scope-gallery-cmp06-0.1.0.zip",
+      "bytes": 52974,
+      "sha256": "8f438d87f973211fbed93bff86773e8dedbd8e1007baab8707bad56f299f655d",
+      "manifestSha256": "d4b47c7e801605818e000a18ba4f854cffa1ccae069cd0b19ae1eea3dcd14ace"
+    },
+    {
+      "name": "proof-scope-gallery-1.0.0-windows-x64-runtime.zip",
+      "bytes": 39987641,
+      "sha256": "73522989d043378118062390e2d64d27a42178191ed554832a228f531de81983",
+      "manifestSha256": "c10374333ea2f87733f6350eb020e46239f5bbd0e193bcf50ebbe877343ad382"
+    },
+    {
+      "name": "proof-scope-gallery-1.0.0.tgz",
+      "bytes": 45190,
+      "sha256": "5926323a931260d178abd143a84712c12e704685c3515e11fb7603e33bf8fd49"
+    }
+  ]
+}
