@@ -7,6 +7,34 @@ quality, data rights, authority and settlement.
 Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
 Copyright (c) 2026 Pouria Jamali. MIT; original dependency notices are retained.
 
+**[Download the published 1.0.0 packages and SHA-256 checksums](https://github.com/pouriajamali/proof-scope-gallery/tree/940b8cd636def3bf93aa12375dfdacf469ef76df/releases/1.0.0)**
+(source, npm archive, CMP-06 contract and Windows runtime overlay).
+
+## Try it: signature PASS, request binding FAIL
+
+The existing synthetic `wrong-request` case signs a receipt for `urn:task:B`
+but asks the verifier to check it against the expected request `urn:task:A`.
+From the repository root, with Node.js 22.14+ and npm:
+
+```sh
+npm ci --ignore-scripts
+npm run demo
+```
+
+Expected output includes this line among the eight gallery cases:
+
+```json
+{"id":"wrong-request","signature":"PASS","credential":"PASS","binding":"FAIL","scope":"SUPPORTED","accepted":false,"matchesExpected":true}
+```
+
+The Ed25519 signature verifies with the ephemeral demo issuer's public key, and
+the credential passes the fixture's trust/time checks. Request binding fails,
+so the receipt is rejected for request A. `SUPPORTED` means the requested binding
+claim is in scope; it does not mean the binding passed. The run ends with
+`8/8 expected outcomes matched` and exits successfully because rejection is the
+expected outcome. Keys and inputs are synthetic; the fixed fixture clock and
+demo trust key establish no real identity, execution, quality, rights or settlement.
+
 ## Core: Node.js only
 
 Requires Node.js 22.14+ and npm. Install the pinned `jose` 6.2.18 once (registry
@@ -63,7 +91,7 @@ choices. The consumer is not an authenticated public service or authority engine
 
 ## Evidence and limits
 
-Local validation: 52 Node tests; 12 integration tests, including 49 actual LI.FI
+Original 1.0.0 delivery validation: 52 Node tests; 12 integration tests, including 49 actual LI.FI
 and 19 actual CCTP cases; CMP-06 frozen positive/negative contract corpus. Exact
 source/archive hashes and clean-directory reproduction are recorded with delivery.
 CI is prohibited. Earlier linked CI runs are historical, never current evidence.

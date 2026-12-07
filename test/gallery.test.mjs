@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { buildWitness, replayWitness, renderHtml, escapeHtml, summarize } from '../src/gallery.mjs';
+
+test('README demo reports a valid signature but rejects the wrong request', async () => {
+  const { stdout, stderr } = await promisify(execFile)(process.execPath, ['src/cli.mjs'], {
+    cwd: fileURLToPath(new URL('..', import.meta.url)), timeout: 10000,
+  });
+  assert.equal(stderr, '');
+  const rows = stdout.split(/\r?\n/).filter(line => line.startsWith('{')).map(line => JSON.parse(line));
+  assert.equal(rows.length, 8);
+  assert.deepEqual(rows.find(row => row.id === 'wrong-request'), {
+    id: 'wrong-request', signature: 'PASS', credential: 'PASS', binding: 'FAIL',
+    scope: 'SUPPORTED', accepted: false, matchesExpected: true,
+  });
+  assert.match(stdout, /8\/8 expected outcomes matched/);
+});
 
 test('all gallery cases agree with fixed expected outcomes after public-only replay', async () => {
   const witness = await buildWitness();
