@@ -4,19 +4,39 @@
 real Ed25519 verification, request/model/input/output binding, issuer assertions,
 quality, data rights, authority and settlement.
 
+Use it to inspect what a signed service receipt actually supports before accepting
+it in a consumer. Replay synthetic positive and negative cases, inspect the public
+witness, and see exactly which verification layer rejects a claim.
+
+[Quickstart](#try-it-signature-pass-request-binding-fail) ·
+[Build the offline HTML demo](#core-nodejs-only) ·
+[Profile & claim matrix](docs/profile.md) ·
+[Download 1.0.0](https://github.com/pouriajamali/proof-scope-gallery/tree/940b8cd636def3bf93aa12375dfdacf469ef76df/releases/1.0.0)
+
+![Synthetic wrong-request scenario: a receipt signed for request B passes Ed25519 signature and fixture trust/time checks, but binding to expected request A fails, so accepted is false.](docs/images/request-binding.svg)
+
+*Diagram of the existing `wrong-request` demo, not a production receipt or a screenshot.*
+
 Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
 Copyright (c) 2026 Pouria Jamali. MIT; original dependency notices are retained.
 
 **[Download the published 1.0.0 packages and SHA-256 checksums](https://github.com/pouriajamali/proof-scope-gallery/tree/940b8cd636def3bf93aa12375dfdacf469ef76df/releases/1.0.0)**
 (source, npm archive, CMP-06 contract and Windows runtime overlay).
+These are the frozen **4 December 2026 delivery artifacts**. Later README and
+presentation improvements live on `main`; the archived 1.0.0 packages are unchanged.
+The HTML demo is generated locally; no hosted interactive demo is claimed.
 
 ## Try it: signature PASS, request binding FAIL
 
 The existing synthetic `wrong-request` case signs a receipt for `urn:task:B`
 but asks the verifier to check it against the expected request `urn:task:A`.
-From the repository root, with Node.js 22.14+ and npm:
+With Node.js 22.14+ and npm, start from a checkout (or extract the source ZIP and
+run the last two commands from its root). Installation needs registry access or
+an already populated npm cache; the demo itself runs offline.
 
 ```sh
+git clone https://github.com/pouriajamali/proof-scope-gallery.git
+cd proof-scope-gallery
 npm ci --ignore-scripts
 npm run demo
 ```
@@ -56,6 +76,9 @@ The default gallery has 8 fixed expected outcomes. The security gallery exercise
 expiry, future observation, revocation, rotation, unsupported quality and replay.
 Open the generated standalone HTML; no server or external scripts are needed.
 No visual-rendering certification is claimed; content and escaping are tested.
+For the default eight-case HTML gallery, run `npm run gallery` and open
+`artifacts/gallery.html` locally. Public-witness replay uses the witness's demo key;
+real consumers must independently configure their trusted keys and expected context.
 
 The receipt/profile remain 0.1.0, compatible with accepted G6 commit
 `36f2cb3cb08e5a594cc0b34e7568f60d5cebdaa8`; the library distribution is 1.0.0.
@@ -113,3 +136,20 @@ CMP-02/03 producers itself. This is not outside adoption or market demand. G2's
 acceptance of CMP-06 remains independently unverified. No second VC/TEE/ZK profile
 was needed or started. See [phase closure](docs/phases.md), [contribution guide](CONTRIBUTING.md),
 [notices](NOTICE.md) and [CI policy](docs/ci-policy.md).
+
+## Feedback, contributions and security
+
+For non-sensitive bugs and questions, use
+[repository issues](https://github.com/pouriajamali/proof-scope-gallery/issues).
+The existing [boundary-case issue template](.github/ISSUE_TEMPLATE/boundary-case.md)
+asks for synthetic inputs and expected versus actual layer results. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) before proposing a change; validate locally
+and preserve the no-hosted-CI policy.
+
+**Private security reporting gap (checked 10 December 2026):** GitHub private
+vulnerability reporting is disabled for this repository, and no private security
+contact is currently documented or verified. Do not post secrets, private inputs
+or sensitive exploit details in public issues. No private reporting destination,
+response time, security support window or production assurance is promised.
+The current 1.0.0 delivery is a constrained, synthetic evaluation gallery; see
+the [profile boundaries](docs/profile.md) and [maintenance guidance](CONTRIBUTING.md).
