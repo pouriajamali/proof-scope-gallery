@@ -1,5 +1,7 @@
 # Proof Scope Gallery 1.0.0
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **A valid signature can support the wrong request.** This offline gallery separates
 real Ed25519 verification, request/model/input/output binding, issuer assertions,
 quality, data rights, authority and settlement.
@@ -146,10 +148,5 @@ asks for synthetic inputs and expected versus actual layer results. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a change; validate locally
 and preserve the no-hosted-CI policy.
 
-**Private security reporting gap (checked 10 December 2026):** GitHub private
-vulnerability reporting is disabled for this repository, and no private security
-contact is currently documented or verified. Do not post secrets, private inputs
-or sensitive exploit details in public issues. No private reporting destination,
-response time, security support window or production assurance is promised.
-The current 1.0.0 delivery is a constrained, synthetic evaluation gallery; see
+Use the [private reporting instructions](SECURITY.md) for security issues. The current 1.0.0 delivery is a constrained, synthetic evaluation gallery; see
 the [profile boundaries](docs/profile.md) and [maintenance guidance](CONTRIBUTING.md).
