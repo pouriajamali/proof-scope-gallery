@@ -1,4 +1,4 @@
-# Reporting a security issue in Proof Scope Gallery 1.0.0
+# Reporting a security issue in Proof Scope Gallery
 
 [Send a private report on GitHub](https://github.com/pouriajamali/proof-scope-gallery/security/advisories/new). Keep sensitive details out of public issues, discussions and pull requests.
 

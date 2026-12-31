@@ -1,6 +1,48 @@
-# Proof Scope Gallery 1.0.0
+# Proof Scope Gallery 1.1.0
 
 Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+**New in 1.1.0: remember receipt use across local process restarts.**
+An optional SQLite store commits a verified receipt's issuer/domain/request/nonce
+before accepting it. A second local process using the same database rejects that
+receipt while its signature still reports PASS.
+
+[Download 1.1.0 source & SHA-256](https://github.com/pouriajamali/proof-scope-gallery/releases/tag/v1.1.0) ·
+[Persistent consumer quickstart](#persistent-local-consumer) ·
+[Upgrade guide](docs/MIGRATING-1.1.0.md)
+
+![Two local processes share a SQLite replay store: the first verified receipt commits and is accepted; after restart the same receipt has signature PASS but replay FAIL and is rejected.](docs/images/persistent-replay.svg)
+
+## Persistent local consumer
+
+Requires Node.js 22.14+, pinned jose 6.2.18, and **Python 3.13+ with SQLite 3.37+**
+on PATH as `python`. The optional persistent path uses Python's standard-library
+SQLite adapter; the existing Node-only gallery remains available below.
+From a checkout or extracted 1.1.0 source ZIP:
+
+```sh
+npm ci --ignore-scripts
+node examples/persistent-replay.mjs artifacts/persistent-demo
+node src/cli.mjs --verify artifacts/persistent-demo/proof.json --store artifacts/persistent-demo/replay.sqlite
+node src/cli.mjs --verify artifacts/persistent-demo/proof.json --store artifacts/persistent-demo/replay.sqlite
+```
+
+Run both verification commands against the **same file and database**.
+Each command prints the full machine-readable verifier result. On a fresh store,
+the first exits 0: `accepted=true`, `signature.status=PASS`,
+`replay.status=PASS`, `replay.code=CONSUMED`. The second exits 1:
+`accepted=false`, `signature.status=PASS`, `binding.status=PASS`,
+`replay.status=FAIL`, `replay.code=ALREADY_CONSUMED`.
+Storage failures also exit 1 with `replay.code=STORAGE_ERROR`; rejected signatures
+or bindings never consume a slot. The example creates only a synthetic public
+envelope and discards its ephemeral signing key. Do not use its key as real trust.
+
+The guarantee covers cooperating local processes sharing one intact SQLite file.
+Keep that file private and retain it across restarts. Deleting, restoring an older
+copy, changing paths or bypassing `--store` loses the shared replay history.
+No distributed, hostile-storage, service-execution or settlement guarantee follows.
+Consumption and an application's later side effects are separate transactions.
+See [storage limits and upgrade details](docs/MIGRATING-1.1.0.md).
 
 **A valid signature can support the wrong request.** This offline gallery separates
 real Ed25519 verification, request/model/input/output binding, issuer assertions,
@@ -128,8 +170,9 @@ includes an end-of-text marker; the strict raw and separate sensitivity results
 are retained. This tiny related synthetic corpus is not a general AI benchmark.
 The model cannot change verifier, permission, budget or tool decisions.
 
-Signature nonce replay protection is **one-process memory only**. Restart and
-multiple processes need a separate suitable store. G2's persisted charge
+The legacy memory path is **one-process memory only**. Version 1.1.0 adds the
+opt-in local SQLite store above; existing callers do not gain persistence
+automatically. G2's persisted charge
 idempotence is a different property, not persistent signature replay protection.
 No ZK/TEE/prover, real settlement, model execution, quality or rights are proved.
 

@@ -37,9 +37,10 @@ export async function verifyOnce(input, replayStore) {
   let consumed;
   try { consumed = replayStore.consume(key, Date.parse(credential.validUntil), Date.parse(input.now)); }
   catch { consumed = { accepted: false, reason: 'Replay store failure' }; }
-  // This interface is deliberately synchronous. An async durable store requires its own adapter/tests.
+  // This interface is synchronous, including the optional SQLite adapter.
   const ok = consumed?.accepted === true && typeof consumed?.reason === 'string';
   result.replay = { status: ok ? 'PASS' : 'FAIL', reason: consumed?.reason ?? 'Unsupported replay-store response' };
+  if (typeof consumed?.code === 'string') result.replay.code = consumed.code;
   result.accepted = ok;
   return result;
 }

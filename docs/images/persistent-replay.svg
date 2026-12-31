@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-labelledby="t d">
+<title id="t">One receipt, one persistent local consumption</title>
+<desc id="d">Process one verifies and commits a receipt to SQLite, accepting it. After restart process two uses the same database: signature PASS, replay FAIL, accepted false. Rejected receipts never consume storage.</desc>
+<!-- Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT -->
+<rect width="1000" height="360" rx="18" fill="#101c2b"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="46" fill="#f4f7fb" font-size="30" font-weight="bold">One receipt. One persistent local consumption.</text>
+<rect x="32" y="76" width="430" height="142" rx="12" fill="#183c36" stroke="#73d4b1"/>
+<text x="52" y="112" font-size="23" fill="#f4f7fb">Process 1 · verify + SQLite COMMIT</text>
+<text x="52" y="156" font-size="27" font-weight="bold" fill="#9af0ce">Signature PASS · Replay PASS</text>
+<text x="52" y="194" font-size="23" fill="#f4f7fb">accepted: true</text>
+<path d="M474 146h52m-12-9 12 9-12 9" stroke="#91caff" stroke-width="3" fill="none"/>
+<rect x="538" y="76" width="430" height="142" rx="12" fill="#4a2d28" stroke="#ffb99e"/>
+<text x="558" y="112" font-size="23" fill="#f4f7fb">Process 2 · after restart, same file</text>
+<text x="558" y="156" font-size="27" font-weight="bold" fill="#ffc3ab">Signature PASS · Replay FAIL</text>
+<text x="558" y="194" font-size="23" fill="#f4f7fb">accepted: false / ALREADY_CONSUMED</text>
+<rect x="32" y="240" width="936" height="53" rx="10" fill="#293449"/>
+<text x="52" y="274" font-size="24" fill="#ffffff">One local SQLite file · atomic unique record · no consumption on rejection</text>
+<text x="32" y="332" font-size="18" fill="#b8c9dd">Synthetic local example. No distributed, storage-rollback or service-execution guarantee.</text>
+</g></svg>

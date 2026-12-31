@@ -5,20 +5,22 @@ import { dirname } from 'node:path';
 import { buildWitness, replayWitness, renderHtml, summarize } from './gallery.mjs';
 import { securityGallery } from './security-gallery.mjs';
 import { verifyPublicProof, verifyBatch } from './consumer-proof.mjs';
+import { SQLiteReplayStore } from './persistent-replay.mjs';
 
 async function main() {
   const args = process.argv.slice(2);
   const options = {};
   for (let i = 0; i < args.length;) {
     if (args[i] === '--security') { options['--security'] = true; i++; continue; }
-    if (!['--html', '--json', '--witness', '--replay', '--verify', '--once-batch'].includes(args[i]) || !args[i + 1]) throw new Error('Usage: node src/cli.mjs [--security] [--html file] [--json file] [--witness file] [--replay file] [--verify operator-proof.json | --once-batch proofs.json]');
+    if (!['--html', '--json', '--witness', '--replay', '--verify', '--once-batch', '--store'].includes(args[i]) || !args[i + 1]) throw new Error('Usage: node src/cli.mjs [--security] [--html file] [--json file] [--witness file] [--replay file] [--verify operator-proof.json [--store replay.sqlite] | --once-batch proofs.json]');
     options[args[i]] = args[i + 1]; i += 2;
   }
+  if (options['--store'] && (!options['--verify'] || options['--once-batch'] || Object.keys(options).length !== 2)) throw new Error('--store requires only --verify and a persistent local database path');
   if (options['--verify'] || options['--once-batch']) {
     const raw = await readFile(options['--verify'] ?? options['--once-batch']);
     if (raw.length > 1048576) throw new Error('Input limit 1 MiB');
     const x = JSON.parse(raw.toString('utf8'));
-    const result = options['--verify'] ? await verifyPublicProof(x) : await verifyBatch(x);
+    const result = options['--verify'] ? await verifyPublicProof(x, options['--store'] ? new SQLiteReplayStore(options['--store']) : undefined) : await verifyBatch(x);
     console.log(JSON.stringify(result));
     if (options['--verify'] && !result.accepted) process.exitCode = 1;
     return;
